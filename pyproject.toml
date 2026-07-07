@@ -1,0 +1,73 @@
+[project]
+name = "cobblers-doctools"
+version = "0.1.0"
+description = "Documentation utilities for Sphinx and reStructuredText workflows."
+readme = "README.md"
+license = "MIT"
+authors = [
+    {name = "Bob Schumaker", email = "cobblers@pobox.com"},
+]
+requires-python = ">=3.9,<3.14"
+dependencies = [
+    "nltk>=3.6.0,<4.0.0",
+    "werner[docopt]>=0.4.148,<0.5",
+]
+keywords = ["sphinx", "documentation", "index", "directives", "restructuredtext"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Documentation",
+    "Topic :: Software Development :: Documentation",
+]
+
+[project.scripts]
+rst-index-generator = "index_directives.rst_index_generator:main"
+vaguely-literate = "vaguely_literate.vaguely_literate:main"
+
+[tool.poetry]
+packages = [
+    {include = "index_directives", from = "src"},
+    {include = "vaguely_literate", from = "src"},
+]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.3.1"
+black = "^23.3.0"
+isort = "^5.12.0"
+flake8 = "^6.0.0"
+mypy = "^1.3.0"
+pre-commit = "^4.2.0"
+pipdeptree = "*"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[[tool.poetry.source]]
+name = "oci-global-release-pypi"
+url = "https://artifactory.oci.oraclecorp.com/api/pypi/global-release-pypi/simple"
+priority = "supplemental"
+
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
